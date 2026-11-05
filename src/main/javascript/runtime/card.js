@@ -212,6 +212,7 @@ FLCard.prototype._attachHandlers = function(_cxt, rt, div, key, field, option, s
 FLCard.prototype._updateContent = function(_cxt, rt, templateName, field, option, source, value, fromField) {
     if (!rt)
         return;
+    var env = _cxt.env;
     // In general, everything should already be fully evaluated, but we do allow expressions in templates
     value = _cxt.full(value);
     if (typeof value === 'undefined' || value == null)
@@ -230,6 +231,10 @@ FLCard.prototype._updateContent = function(_cxt, rt, templateName, field, option
     }
     if (value instanceof Html) {
         node.innerHTML = value.state.get('html');
+        var adrs = node.querySelectorAll('a[data-route]');
+        for (var x of adrs) {
+            x.onclick = ev => env.appl.relativeRoute(env.newContext(), x.dataset.route);
+        }
     } else {
         node.innerHTML = '';
         node.appendChild(document.createTextNode(value));
