@@ -23,6 +23,12 @@
 		{
 			"name": "Ziniki JS",
 			"path": "../ziniki-server/services/js"
+		},
+		{
+			"path": "../ZiWSH/jscli"
+		},
+		{
+			"path": "../ZiWSH/js-hetero"
 		}
 	]
 }
