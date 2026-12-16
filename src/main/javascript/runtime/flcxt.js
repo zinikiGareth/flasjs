@@ -127,6 +127,7 @@ FLContext.returnNull = function(_cxt) {
 	return null;
 }
 FLContext.prototype.mkacor = function(meth, obj, cnt) {
+	debugger;
 	if (cnt == 0) {
 		if (typeof obj === 'undefined' || obj === null)
 			return obj;
@@ -168,8 +169,9 @@ FLContext.prototype.head = function(obj) {
 
 FLContext.prototype.spine = function(obj) {
 	obj = this.head(obj);
-	if (obj instanceof FLError)
+	if (obj instanceof FLError) {
 		return obj;
+	}
 	if (!obj)
 		return [];
 	if (Array.isArray(obj))
@@ -230,6 +232,8 @@ FLContext.prototype.isA = function(val, ty) {
 		return val === true;
 	case 'False':
 		return val === false;
+	case 'Error':
+		return val instanceof FLError;
 	case 'Number':
 		return typeof(val) == 'number';
 	case 'String':

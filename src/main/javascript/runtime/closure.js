@@ -19,8 +19,13 @@ FLClosure.prototype.eval = function(_cxt) {
 		return this.val;
 	this.args[0] = _cxt;
 	this.obj = _cxt.full(this.obj);
-	if (this.obj instanceof FLError)
+	if (this.obj instanceof FLError) {
+		if (this.fn == FLError.prototype._field_message) {
+			this.val = this.fn.apply(this.obj, this.args.slice(0, 1));
+			return this.val;
+		}
 		return this.obj;
+	}
 	if (this.fn instanceof FLError)
 		return this.fn;
 	var cnt = this.fn.nfargs();
