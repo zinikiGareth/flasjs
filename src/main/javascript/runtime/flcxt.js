@@ -483,6 +483,17 @@ FLContext.prototype.unsubscribeAll = function(card) {
 	this.env.unsubscribeAll(this, card);
 }
 
+FLContext.prototype.registerCard = function(name, card) {
+	this.env.registerCard(name, card);
+}
+
+FLContext.prototype.createCard = function(card) {
+	var cd = this.env.cardRegister[card];
+	debugger;
+	var makeCard = new cd(this);
+	return makeCard;
+}
+
 FLContext.prototype.createRoutingCard = function(card) {
 	if (this.env.createRoutingCard) {
 		this.env.createRoutingCard(card);

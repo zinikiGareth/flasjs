@@ -37,6 +37,7 @@ const CommonEnv = function(bridge, broker) {
     this.objects['org.flasck.jvm.builtin.Crobag'] = Crobag; // hack that enables the Java name to be sent on the wire.  It probably shouldn't be.
     this.objects['org.flasck.jvm.builtin.CroEntry'] = CroEntry; // hack that enables the Java name to be sent on the wire.  It probably shouldn't be.
     this.objects['Calendar'] = Calendar;
+    this.cardRegister = {};
     this.logger = bridge;
     this.broker = broker;
 	this.nextDivId = 1;
@@ -138,6 +139,10 @@ CommonEnv.prototype.addAll = function(ret, m) {
         } else
             ret.push(m);
     }
+}
+
+CommonEnv.prototype.registerCard = function(name, card) {
+    this.cardRegister[name] = card;
 }
 
 CommonEnv.prototype.newContext = function() {
