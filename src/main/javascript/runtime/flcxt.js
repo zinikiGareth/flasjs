@@ -220,9 +220,6 @@ FLContext.prototype.isTruthy = function(val) {
 }
 
 FLContext.prototype.isA = function(val, ty) {
-	if (val instanceof Object && '_areYouA' in val) {
-		return val._areYouA(this, ty);
-	}
 	switch (ty) {
 	case 'Any':
 		return true;
@@ -244,8 +241,12 @@ FLContext.prototype.isA = function(val, ty) {
 		return Array.isArray(val) && val.length == 0;
 	case 'Cons':
 		return Array.isArray(val) && val.length > 0;
-	default:
+	default: {
+		if (val instanceof Object && '_areYouA' in val) {
+			return val._areYouA(this, ty);
+		}
 		return false;
+	}
 	}
 }
 

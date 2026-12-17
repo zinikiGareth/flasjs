@@ -4,11 +4,22 @@ import { Link } from "./link.js";
 import { Crobag } from "./crobag.js";
 import { Image } from "./image.js";
 
-const FLCard = function(cx) {
+const FLCard = function(cx, rt, clzname) {
+    this._clzname = clzname;
     this._renderTree = null;
     this._containedIn = null;
     this._scrollables = null;
     this._scrollInfo = new Map();
+}
+
+FLCard.prototype._areYouA = function(cx, ty) {
+    if (ty == "Card") {
+        return true;
+    } else if (ty == this._clzname) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 FLCard.prototype._renderInto = function(_cxt, div) {
