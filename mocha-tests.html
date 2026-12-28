@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- In order to run the mocha tests in Chrome, you need to start python server in flasjs root directory
+    $ python3 -m http.server 9092
+
+    and then visit:
+
+    http://localhost:9092/mocha-tests.html
+
+    in the browser
+
+   -->
+  <meta charset="utf-8" />
+  <title>Mocha Tests</title>
+  <link rel="stylesheet" href="https://unpkg.com/mocha/mocha.css" />
+</head>
+<body>
+  <!-- Container where Mocha renders test results -->
+  <div id="mocha"></div>
+
+  <!-- Load Mocha and an assertion library like Chai -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/chai@5.1.1/+esm"></script>
+  <script type="module" src="https://unpkg.com/chai@4/chai.js"></script>
+  <script src="https://unpkg.com/mocha/mocha.js"></script>
+
+  <script>
+    mocha.setup('bdd'); // Sets up describe() and it()
+  </script>
+
+  <!-- Load your source code and test files -->
+    <script type="importmap">
+    {
+       "imports": {
+          "chai": "https://cdn.jsdelivr.net/npm/chai@5.1.1/+esm",
+          "/js/ziwsh.js": "/src/main/resources/ziwsh.js",
+          "/js/flasjs.js": "/dist/flasjs.js"
+       }
+    }
+  </script>
+
+  <!-- 
+            "/js/flaslive.js": "/$1/apps/org.zinapps.samples.$1/js/flaslive.js",
+          "/js/root.package.js": "/$1/apps/org.zinapps.samples.$1/js/root.package.js",
+          "/js/org.zinapps.samples.earthquakes.js": "/$1/apps/org.zinapps.samples.$1/js/org.zinapps.samples.earthquakes.js"
+-->
+  <script>
+    mocha.setup({
+      ui: 'bdd',
+      timeout: 999999
+    });
+  </script>
+  <script type="module" src="dist/flasjs.js"></script>
+  <script type="module" src="src/main/resources/ziwsh.js"></script>
+  <script type="module" src="src/test/unit/appl/path.parsing.spec.js"></script>
+  <script type="module">
+    mocha.run();
+    console.log("DONE!");
+  </script>
+</body>
+</html>
