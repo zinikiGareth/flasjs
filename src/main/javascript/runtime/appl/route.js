@@ -31,19 +31,8 @@ Route.parse = function(baseuri, table, path) {
             var p1 = new URL(path);
             path = p1;
         } catch (e) { // handle the case(s) where they just give us a path...
-            try {
-                var p2 = new URL(baseuri + path);
-                path = p2;
-            } catch (f) {
-                var p3;
-                if (path.includes("#"))
-                    p3 = new URL("https://base.uri/" + path);
-                else if (path.includes("?"))
-                    p3 = new URL("https://base.uri/" + path + "#/");
-                else
-                    p3 = new URL("https://base.uri/#" + path);
-                path = p3;
-            }
+            var p2 = new URL(window.location.origin + path);
+            path = p2;
         }
     } else if (path instanceof Location) {
         path = new URL(path.href);
@@ -54,7 +43,10 @@ Route.parse = function(baseuri, table, path) {
     var query = new URLSearchParams(path.search);
     if (path.hash) {
         path = path.hash.replace(/^#/, "");
-    } else if (baseuri || typeof(baseuri) === 'string') {
+    } else {
+        path = path.pathname;
+    }
+    if (baseuri) {
         var buu = baseuri;
         if (typeof(buu) == 'string') {
             try {
@@ -68,14 +60,15 @@ Route.parse = function(baseuri, table, path) {
         } else {
             throw new Error("baseuri is not a URL or a string");
         }
-        if (!buu)
-            buu = '';
-        if (path && path.pathname)
-            path = path.pathname.replace(buu, '');
+        if (!buu) {
+            buu = '/';
+        } else if (!buu.endsWith("/")) {
+            buu = buu + "/";
+        }
+        if (path)
+            path = path.replace(buu, '');
         else
-            path = '';
-    } else {
-        path = ''; // we can't tell how much of this is for us and how much is the page, so we are stuck
+            path = '/';
     }
     var route;
     route = path.split("/").filter(i => i);
@@ -83,7 +76,7 @@ Route.parse = function(baseuri, table, path) {
     ret.claimedRoute = claimedRoute;
     ret.parts.push(new Segment("push", "/", table));
     var map = table;
-    var tmp = "/";
+    var tmp = buu ? buu : "/";
     for (var s of route) {
         var next = map.route(s);
         if (!next) {
